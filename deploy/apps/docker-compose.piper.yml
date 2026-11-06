@@ -1,0 +1,23 @@
+services:
+  piper:
+    image: lscr.io/linuxserver/piper:latest
+    container_name: piper
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - PIPER_VOICE=en_GB-alba-medium
+    env_file:
+      - ../envs/base.env
+    volumes:
+      - /home/lionswrath/data/services/piper/config:/config
+    # Wyoming protocol; Orochi Loom (hichi-devbox) speaks replies in Voice Mode through it.
+    ports:
+      - "10200:10200"
+    restart: unless-stopped
+    networks:
+      - default
+
+networks:
+  default:
+    name: lsio
+    external: true

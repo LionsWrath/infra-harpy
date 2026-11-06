@@ -47,3 +47,5 @@ include:
     env_file: [envs/base.env]
   - path: apps/docker-compose.faster-whisper.yml
     env_file: [envs/base.env]
+  - path: apps/docker-compose.piper.yml
+    env_file: [envs/base.env]
