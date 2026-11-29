@@ -1,7 +1,8 @@
 #!/bin/bash
 
 check_container_vpn () {
-    CHECK=$(docker exec $1 curl -s https://am.i.mullvad.net/connected)
+    # searxng has no curl, so fall back to wget
+    CHECK=$(docker exec $1 sh -c 'curl -s --max-time 10 https://am.i.mullvad.net/connected 2>/dev/null || wget -qO- --timeout=10 https://am.i.mullvad.net/connected 2>/dev/null')
 
     if [[ $CHECK == *"You are not connected to Mullvad."* ]]; then
         echo "false"
