@@ -15,9 +15,6 @@ services:
     networks:
       default:
         ipv4_address: "${LSIO_IP}.100"
-    ports:
-      - 6881:6881
-      - 6881:6881/udp
     restart: unless-stopped
     env_file:
       - ../envs/base.env
