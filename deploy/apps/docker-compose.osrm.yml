@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    container_name: osrm
+    restart: unless-stopped
+    command: ["osrm-routed", "--algorithm", "mld", "/data/brazil-latest.osrm"]
+    volumes:
+      - "${DATA_PATH}/osrm:/data"
+    networks:
+      default:
+        ipv4_address: "${LSIO_IP}.96"
+
+  osrm-prepare:
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    container_name: osrm-prepare
+    profiles: ["tools"]
+    entrypoint: ["/bin/sh", "-lc"]
+    command: >
+      "set -euo pipefail;
+      test -f /data/brazil-latest.osm.pbf ||
+      wget -O /data/brazil-latest.osm.pbf https://download.geofabrik.de/south-america/brazil-latest.osm.pbf;
+      osrm-extract -p /opt/car.lua /data/brazil-latest.osm.pbf;
+      osrm-partition /data/brazil-latest.osrm;
+      osrm-customize /data/brazil-latest.osrm"
+    volumes:
+      - "${DATA_PATH}/osrm:/data"
+    networks:
+      - default
+
+networks:
+  default:
+    name: lsio
+    external: true
