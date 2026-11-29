@@ -18,14 +18,24 @@ stop_all_secured_containers () {
 }
 
 ###########################################################################
-# flaresolverr doesn't need to be added because it uses the same stack as
-# the jackett docker (with service:jackett)
+# Containers routed through the wireguard container, per host.
+# flaresolverr and prowlarr are not routed.
 ###########################################################################
-declare -a arr=(
-    "qbittorrent"
-    "sonarr"
-    "radarr"
-    "bazarr"
-    "jackett"
-    "searxng"
-)
+case "$(hostname -s)" in
+    oichi)
+        declare -a arr=(
+            "qbittorrent"
+            "sonarr"
+            "radarr"
+            "bazarr"
+        )
+        ;;
+    harpy-ichi|hichi)
+        declare -a arr=(
+            "searxng"
+        )
+        ;;
+    *)
+        declare -a arr=()
+        ;;
+esac
